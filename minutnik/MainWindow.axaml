@@ -6,7 +6,7 @@
         x:Class="minutnik.MainWindow"
         Title="Minutnik"
         Width="420" Height="560">
-    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,*">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
         <StackPanel Grid.Row="0" Spacing="6">
             <TextBlock Text="Minutnik" FontSize="22" FontWeight="Bold" />
             <TextBlock x:Name="PhaseText"
@@ -48,6 +48,13 @@
             <Button x:Name="ResetButton"
                     AutomationProperties.AutomationId="ResetButton"
                     Content="Reset" Width="120" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Spacing="6" Margin="0,16,0,0">
+            <TextBlock Text="Historia cykli" FontWeight="Bold" />
+            <ListBox Name="HistoryList"
+                     AutomationProperties.AutomationId="HistoryList"
+                     Height="160" />
         </StackPanel>
     </Grid>
 </Window>
