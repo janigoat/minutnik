@@ -2,8 +2,52 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="560"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik"
+        Width="420" Height="560">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,*">
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="Minutnik" FontSize="22" FontWeight="Bold" />
+            <TextBlock x:Name="PhaseText"
+                       AutomationProperties.AutomationId="PhaseText"
+                       Text="Praca" FontSize="16" Foreground="Gray" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" x:Name="TimeDisplay"
+                   AutomationProperties.AutomationId="TimeDisplay"
+                   Text="25:00" FontSize="72" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,16" />
+
+        <TextBlock Grid.Row="2" x:Name="CycleCountText"
+                   AutomationProperties.AutomationId="CycleCountText"
+                   Text="Skończone cykle: 0" FontSize="16"
+                   HorizontalAlignment="Center" Margin="0,0,0,16" />
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Spacing="16" Margin="0,0,0,16">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Praca (min)" />
+                <TextBox x:Name="WorkMinutesBox"
+                         AutomationProperties.AutomationId="WorkMinutesBox"
+                         Width="120" Text="25" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+                <TextBlock Text="Przerwa (min)" />
+                <TextBox x:Name="BreakMinutesBox"
+                         AutomationProperties.AutomationId="BreakMinutesBox"
+                         Width="120" Text="5" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Spacing="12" VerticalAlignment="Top">
+            <Button x:Name="StartPauseButton"
+                    AutomationProperties.AutomationId="StartPauseButton"
+                    Content="Start" Width="120" />
+            <Button x:Name="ResetButton"
+                    AutomationProperties.AutomationId="ResetButton"
+                    Content="Reset" Width="120" />
+        </StackPanel>
+    </Grid>
 </Window>
